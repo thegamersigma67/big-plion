@@ -94,6 +94,11 @@
     .saved-score.show { display: inline; }
     .game-view { display: none; }
     .game-view.visible { display: block; }
+    .round-view.animate-in { animation: round-enter .38s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes round-enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .round-head { display: flex; justify-content: space-between; align-items: center; }
     .round-count { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
     .timer {
@@ -118,15 +123,28 @@
     .answer-input:focus { border-color: #8db637; box-shadow: 0 0 0 3px rgb(201 239 116 / 32%); }
     .answer-input::placeholder { color: #a4a69e; }
     .feedback { display: none; margin-top: 19px; padding: 15px 16px; border-radius: 13px; background: #f3f5ec; }
-    .feedback.visible { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .feedback.visible {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      animation: feedback-in .28s ease-out both;
+    }
+    @keyframes feedback-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .feedback-copy { font-size: 13px; line-height: 1.5; }
     .feedback-copy strong { display: block; margin-bottom: 2px; }
     .feedback-score { flex: 0 0 auto; color: var(--green-dark); font-size: 19px; font-weight: 900; }
+    .feedback-score.pop { animation: score-pop .42s cubic-bezier(.2, 1.4, .4, 1) both; }
+    @keyframes score-pop {
+      from { opacity: 0; transform: scale(.65); }
+      to { opacity: 1; transform: scale(1); }
+    }
     .feedback.zero { background: #f7f2eb; }
     .feedback.zero .feedback-score { color: var(--muted); }
     .round-bottom { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 22px; }
     .score-live { font-size: 12px; color: var(--muted); }
     .score-live strong { color: var(--ink); font-size: 17px; }
+    .score-live strong.bump { animation: score-pop .35s ease-out both; }
     .result-head { text-align: center; }
     .result-stamp { display: grid; width: 79px; height: 79px; margin: 0 auto 17px; place-items: center; border-radius: 26px; background: var(--green); color: var(--green-dark); font-size: 34px; transform: rotate(-5deg); }
     .result-head h2 { margin: 0 0 7px; font-size: 39px; letter-spacing: -.06em; }
@@ -134,7 +152,16 @@
     .result-total { margin: 19px 0 22px; text-align: center; font-size: 44px; font-weight: 900; letter-spacing: -.07em; }
     .result-total span { color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0; }
     .result-list { display: grid; gap: 7px; }
-    .result-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; font-size: 12px; }
+    .result-row {
+      display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 11px; font-size: 12px;
+      animation: result-row-in .32s ease-out both;
+      animation-delay: calc(var(--row-index) * 45ms);
+    }
+    @keyframes result-row-in {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     .result-row span:first-child { color: var(--muted); }
     .result-row strong { text-align: right; }
     .result-actions { justify-content: center; }
@@ -258,7 +285,7 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="eyebrow">Seven rounds. No guessing your way to glory.</div>
         <h1 id="page-title">Bring<br>the heat.</h1>
-        <p>Seven categories. <strong>Thirty seconds each.</strong> Give one real answer. Get it right for points; get it wrong and score zero.</p>
+        <p>Seven categories. <strong>Thirty seconds each.</strong> Keep trying until time runs out; get a listed answer for points.</p>
       </section>
       <section class="game-card" aria-label="Game">
         <div class="tabs" role="tablist" aria-label="Game mode">
@@ -274,17 +301,17 @@
             <h2 id="home-heading">Seven chances to earn it.</h2>
             <p class="panel-copy" id="home-copy">Everyone gets the same categories today. Beat the clock, dodge the obvious answers, and see how niche you can get.</p>
             <div class="how-grid">
-              <div class="how-item"><b>01 / Answer</b><span>One shot per category. No second guesses.</span></div>
+              <div class="how-item"><b>01 / Answer</b><span>Retry as often as you like until time runs out.</span></div>
               <div class="how-item"><b>02 / Prove it</b><span>Only answers on the accepted list count.</span></div>
-              <div class="how-item"><b>03 / Score</b><span>Right: 50. Deep cut: 100. Wrong: zero.</span></div>
+              <div class="how-item"><b>03 / Score</b><span>Up to 100 points per round. Faster correct answers score more.</span></div>
             </div>
             <div class="button-row">
               <button class="primary" id="start-button">Play today's game <span aria-hidden="true">→</span></button>
               <span class="saved-score" id="saved-score"></span>
             </div>
-            <p class="small-note" style="margin:15px 0 0">Seven rounds, max 700 points. A common correct answer is 50; a listed deep cut is 100. Wrong or unlisted answers score 0.</p>
+            <p class="small-note" style="margin:15px 0 0">Seven rounds, max 700 points. Common answers score 25–50; deep cuts score 50–100 depending on speed. Wrong or unlisted answers score 0.</p>
           </div>
-          <div class="game-view" id="round-view" aria-live="polite">
+          <div class="game-view round-view" id="round-view" aria-live="polite">
             <div class="round-head">
               <div class="round-count" id="round-count">Round 1 of 7</div>
               <div class="timer" id="timer" aria-label="30 seconds remaining"><span class="timer-dot" aria-hidden="true"></span><span id="timer-text">00:30</span></div>
@@ -294,7 +321,7 @@
             </div>
             <div class="round-label" id="category-label">Category</div>
             <h2 class="prompt" id="prompt"></h2>
-            <p class="round-hint">One answer only. Common correct answer = 50 · deep cut = 100 · wrong or unlisted = 0.</p>
+            <p class="round-hint">Retry until time runs out. Common: 25–50 · deep cut: 50–100 · faster answers score more.</p>
             <form class="answer-form" id="answer-form">
               <label class="sr-only" for="answer-input">Your answer</label>
               <input class="answer-input" id="answer-input" type="text" maxlength="80" autocomplete="off" placeholder="Type your best answer…" required>
@@ -457,7 +484,7 @@
         $("mode-label").textContent = mode === "daily" ? "Today's challenge" : "Practice mode";
         $("home-heading").textContent = mode === "daily" ? "Seven chances to earn it." : "Run it back. Earn more.";
         $("home-copy").textContent = mode === "daily"
-          ? "Everyone gets the same categories today. Beat the clock, make your one shot count, and earn every point."
+          ? "Everyone gets the same categories today. Beat the clock, keep trying, and earn every point."
           : "A fresh random set of seven categories every time. Play as many games as you like—no daily limit, no free points.";
         startButton.innerHTML = mode === "daily" ? 'Play today’s game <span aria-hidden="true">→</span>' : 'Start a free game <span aria-hidden="true">→</span>';
         const result = mode === "daily" ? loadResults()[todayKey()] : null;
@@ -519,6 +546,7 @@
         answerInput.disabled = false;
         answerInput.value = "";
         nextButton.hidden = true;
+        replayAnimation(roundView, "animate-in");
         answerInput.focus({ preventScroll: true });
         if (timerId) clearInterval(timerId);
         timerId = setInterval(tick, 1000);
@@ -540,12 +568,25 @@
         return value.trim().toLocaleLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9\s'-]/g, "").replace(/\s+/g, " ");
       }
 
-      function scoreAnswer(raw, category) {
+      function replayAnimation(element, className) {
+        element.classList.remove(className);
+        void element.offsetWidth;
+        element.classList.add(className);
+      }
+
+      function scoreAnswer(raw, category, timeRemaining) {
         const answer = normalize(raw);
         const common = category.common.map(normalize);
         const niche = category.niche.map(normalize);
-        if (niche.includes(answer)) return { points: 100, valid: true, deepCut: true };
-        if (common.includes(answer)) return { points: 50, valid: true, deepCut: false };
+        const speed = Math.max(0, Math.min(1, timeRemaining / ROUND_SECONDS));
+        if (niche.includes(answer)) {
+          const speedBonus = Math.round(speed * 50);
+          return { points: 50 + speedBonus, basePoints: 50, speedBonus, valid: true, deepCut: true };
+        }
+        if (common.includes(answer)) {
+          const speedBonus = Math.round(speed * 25);
+          return { points: 25 + speedBonus, basePoints: 25, speedBonus, valid: true, deepCut: false };
+        }
         return { points: 0, valid: false, deepCut: false };
       }
 
@@ -557,7 +598,7 @@
         const category = rounds[roundIndex];
         const result = timedOut
           ? { points: 0, valid: false, deepCut: false }
-          : scoreAnswer(raw, category);
+          : scoreAnswer(raw, category, secondsLeft);
         const earned = result.points;
         score += earned;
         answers.push({ category: category.name, answer: raw, points: earned, valid: result.valid });
@@ -567,15 +608,16 @@
         feedback.className = "feedback visible" + (earned === 0 ? " zero" : "");
         if (timedOut) {
           $("feedback-copy").innerHTML = "<strong>Time's up!</strong> That round's in the books.";
-        } else if (result.deepCut) {
-          $("feedback-copy").innerHTML = "<strong>Deep cut. 100 points.</strong> That's the one.";
         } else if (result.valid) {
-          $("feedback-copy").innerHTML = "<strong>Correct. 50 points.</strong> Clean hit.";
+          $("feedback-copy").innerHTML = "<strong>" + (result.deepCut ? "Deep cut. " : "Correct. ") + earned + " points.</strong> " + result.basePoints + " base + " + result.speedBonus + " speed bonus.";
         } else {
           $("feedback-copy").innerHTML = "<strong>Not accepted. Zero points.</strong> Wrong or unlisted answers don't score.";
         }
         $("feedback-score").textContent = "+" + earned;
+        replayAnimation(feedback, "visible");
+        replayAnimation($("feedback-score"), "pop");
         $("live-score").textContent = score;
+        replayAnimation($("live-score"), "bump");
         progressFill.style.width = ((roundIndex + 1) / 7 * 100) + "%";
         progressBar.setAttribute("aria-valuenow", String(roundIndex + 1));
         nextButton.textContent = roundIndex === 6 ? "See your score →" : "Next round →";
@@ -601,6 +643,7 @@
           category.textContent = String(index + 1).padStart(2, "0") + " / " + item.category;
           const answer = document.createElement("strong");
           answer.textContent = item.answer ? item.answer + " · " + item.points + " pts" : "No answer · 0 pts";
+          row.style.setProperty("--row-index", String(index));
           row.append(category, answer);
           list.append(row);
         });
@@ -611,7 +654,7 @@
       }
 
       function shareText() {
-        const marks = answers.map((item) => item.points === 100 ? "🟩" : item.points === 50 ? "🟨" : "⬛").join("");
+        const marks = answers.map((item) => item.points >= 75 ? "🟩" : item.points >= 50 ? "🟨" : item.points > 0 ? "🟧" : "⬛").join("");
         return "big-plion " + (mode === "daily" ? todayKey() : "unlimited") + "\\n" + score + "/700 points\\n" + marks + "\\nNo free points.";
       }
 
@@ -649,6 +692,16 @@
         toastId = setTimeout(() => toast.classList.remove("show"), 2600);
       }
 
+      function showRetryFeedback() {
+        feedback.className = "feedback visible zero";
+        $("feedback-copy").innerHTML = "<strong>Not accepted yet.</strong> Try another answer before time runs out.";
+        $("feedback-score").textContent = "Retry";
+        replayAnimation(feedback, "visible");
+        replayAnimation($("feedback-score"), "pop");
+        answerInput.value = "";
+        answerInput.focus({ preventScroll: true });
+      }
+
       dailyTab.addEventListener("click", () => setMode("daily"));
       freeTab.addEventListener("click", () => setMode("free"));
       startButton.addEventListener("click", beginGame);
@@ -656,6 +709,10 @@
         event.preventDefault();
         const answer = answerInput.value.trim();
         if (!answer || locked) return;
+        if (!scoreAnswer(answer, rounds[roundIndex], secondsLeft).valid) {
+          showRetryFeedback();
+          return;
+        }
         finishRound(answer, false);
       });
       nextButton.addEventListener("click", () => {
