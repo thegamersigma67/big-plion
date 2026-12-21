@@ -303,7 +303,7 @@
             <div class="how-grid">
               <div class="how-item"><b>01 / Answer</b><span>Retry as often as you like until time runs out.</span></div>
               <div class="how-item"><b>02 / Prove it</b><span>Only answers on the accepted list count.</span></div>
-              <div class="how-item"><b>03 / Score</b><span>Up to 100 points per round. Only niche-ness earns points.</span></div>
+              <div class="how-item"><b>03 / Score</b><span>Up to 100 points per round. Only one crowd trap scores per game.</span></div>
             </div>
             <div class="button-row">
               <button class="primary" id="start-button">Play today's game <span aria-hidden="true">→</span></button>
@@ -390,6 +390,33 @@
         { name: "Reptiles", prompt: "Name a reptile.", superCommon: ["snake","lizard","turtle","tortoise","crocodile","alligator","gecko","iguana","chameleon","komodo dragon","python","cobra","frog","bearded dragon","skink"], trap: ["frog","toad","amphibian","dinosaur","newt","crocodile","monitor lizard","green iguana","box turtle"], decent: ["gila monster","dragon","viper","rattlesnake","anole","iguana","iguana","chameleon","king cobra","caiman","crocodile"], rare: ["tuatara","matamata","thorny devil","worm lizard","gila monster","flying dragon","crocodile skink","basilisk lizard","glass lizard","spiny turtle"], deepCut: ["Frill-necked lizard","leaf-tailed gecko","African helmeted turtle","Satanic leaf-tailed gecko","armadillo lizard","Chinese water dragon","pancake tortoise"], oneInMillion: ["Jamaican boa","Madagascar big-headed turtle","Eyelash pitviper","Davao softshell turtle","Parson's chameleon","Emerald tree skink","Cuban iguana"] }
       ];
 
+      const additionalAnswers = {
+        "Ancient civilizations": { superCommon: ["egyptians","greeks","romans","aztecs","mayans","incas","ancient egypt","ancient greece"], decent: ["assyrian","sumerians","persians","mongols","byzantine empire","han dynasty"], rare: ["etruscan","parthian","puebloan","mississippian culture"] },
+        "Birds": { superCommon: ["seagull","hawk","eagle owl","bluebird","wood duck","pigeon","quail","ostrich"], decent: ["heron","egret","oriole","tern","grouse","swallow"], rare: ["shoebill stork","kookaburra","cassowary","frigatebird"] },
+        "Board games": { superCommon: ["connect four","dominoes","twister","checkers","othello","chutes and ladders","operation","trouble"], decent: ["7 wonders","kingdomino","codenames","ticket to ride","everdell","clank"], rare: ["brass birmingham","cascadia","barrage","dune imperium"] },
+        "Dinosaurs": { superCommon: ["parasaurolophus","iguanodon","pachycephalosaurus","dilophosaurus","pteranodon","theropod"], decent: ["edmontosaurus","styracosaurus","camarasaurus","plateosaurus","deinonychus","suchomimus"], rare: ["eoraptor","megaraptor","baryonyx","saltasaurus"] },
+        "Fruits": { superCommon: ["grapefruit","blackcurrant","cranberry","cantaloupe","honeydew","apricot","mandarin","coconut"], decent: ["starfruit","guava","gooseberry","currant","plantain","breadfruit"], rare: ["feijoa","longan","loquat","rose apple"] },
+        "Insects": { superCommon: ["antlion","maggot","locust","aphid","hornet","midge","caddisfly","leafhopper"], decent: ["cicada killer","lacewing","scorpionfly","thrips","damselfly","crane fly"], rare: ["glowworm beetle","flying stick insect","giant silk moth","jewel wasp"] },
+        "Jobs": { superCommon: ["bus driver","waitress","construction worker","accountant","hairdresser","barber","chef","security guard"], decent: ["translator","veterinarian","plasterer","electrician","editor","flight attendant"], rare: ["conservator","actuary","hydrologist","meteorologist"] },
+        "Musical instruments": { superCommon: ["electric guitar","bass","recorder","viola","french horn","snare drum","cymbals","synthesizer"], decent: ["ukulele","banjo","accordion","oboe","bass guitar","bagpipes"], rare: ["santur","koto","shakuhachi","nyckelharpa"] },
+        "Mythical beings": { superCommon: ["werewolf","mermaid","gargoyle","genie","ogre","fairy","pegasus","kraken"], decent: ["salamander","gryphon","roc","troll","dwarf","djinn"], rare: ["baba yaga","lamassu","rusalka","bunyip"] },
+        "Natural landmarks": { superCommon: ["mount kilimanjaro","mount fuji","victoria falls","grand teton","mountains","glacier","canyon","island"], decent: ["angel falls","lake baikal","table mountain","mount vesuvius","zion canyon","iguazu falls"], rare: ["zhangjiajie","trolltunga","namib sand sea","waitomo caves"] },
+        "Reptiles": { superCommon: ["boa constrictor","rattlesnake","iguana","chameleon","tortoise","sea turtle","anaconda","python snake"], decent: ["gopher snake","green sea turtle","frilled lizard","leopard gecko","alligator snapping turtle","water monitor"], rare: ["thorny devil lizard","crocodile monitor","hawksbill turtle","king cobra"] },
+        "Sea creatures": { superCommon: ["clam","oyster","shrimp","manatee","sea otter","stingray","sea lion","orca"], decent: ["moray eel","lionfish","parrotfish","cuttlefish","blue whale","horseshoe crab"], rare: ["sea angel","viperfish","goblin shark","giant clam"] },
+        "Things found in space": { superCommon: ["comet","meteor","moon","space probe","space debris","cosmic dust","asteroid belt","exoplanet"], decent: ["red dwarf","white hole","supernova","globular cluster","solar flare","cosmic microwave background"], rare: ["magnetosphere","pulsar","rogue asteroid","protoplanet"] },
+        "Things in a garden": { superCommon: ["patio","watering hose","flower pot","birdhouse","vegetable patch","fruit tree","sprinkler","garden bed"], decent: ["birdbath","bird feeder","herb garden","compost heap","lattice","pergola"], rare: ["cold frame","rain garden","sundial","coppiced tree"] },
+        "Things in a kitchen": { superCommon: ["cabinet","drawer","stove","spice rack","dish rack","oven mitt","saucepan","tupperware"], decent: ["thermometer","rolling pin","food processor","rice cooker","zester","pressure cooker"], rare: ["deba knife","banneton","pasta machine","tagine"] },
+        "Things in the ocean": { superCommon: ["seashell","seaweed","coral reef","sea water","tide","sea foam","dolphin","ship"], decent: ["mangrove","kelp forest","sea anemone","sea cucumber","oyster bed","sea ice"], rare: ["brine seep","seamount","underwater volcano","hydrothermal chimney"] },
+        "Things made of glass": { superCommon: ["glass bottle","drinking glass","spectacles","window pane","glass bowl","glass jar","windshield","glass bead"], decent: ["prism","glass sculpture","glass brick","vial","hourglass","crystal glass"], rare: ["stained glass window","dichroic mirror","glass insulator","glass paperweight"] },
+        "Things that are tiny": { superCommon: ["grain of rice","speck of dust","small seed","tiny bug","poppy seed","grain of salt","droplet","crumb"], decent: ["paramecium","pollen","amoeba","grain mite","house dust mite","microbe"], rare: ["fairy wasp","copepod","rotifer","water flea"] },
+        "Things that float": { superCommon: ["boat","raft","cork","life jacket","buoy","iceberg","log","rubber duck"], decent: ["pumice","driftwood","pool noodle","pontoon","air mattress","floating dock"], rare: ["hydrofoil","coracle","balsa raft","catamaran"] },
+        "Things that fly": { superCommon: ["helicopter","airship","paper plane","glider","hot air balloon","dragonfly","mosquito","paraglider"], decent: ["hang glider","flying fox","housefly","moth","seaplane","parachutist"], rare: ["gyrocopter","autogyro","ornithopter","microlight aircraft"] },
+        "Things that glow": { superCommon: ["glow-in-the-dark stars","lava lamp","lightning","computer screen","streetlight","glowing coal","neon light","glowing eyes"], decent: ["glow stick","bioluminescent algae","blacklight","aurora borealis","glowing plankton","LED light"], rare: ["foxfire","firefly squid","glowing minerals","sea sparkle"] },
+        "Things that live underground": { superCommon: ["earthworm","mole","ant","rabbit","gopher","burrowing owl","groundhog","prairie dog"], decent: ["blind mole rat","cave cricket","mole salamander","termite","badger","dung beetle"], rare: ["naked mole rat","olm salamander","tuco-tuco","marsupial mole"] },
+        "Things with wheels": { superCommon: ["shopping cart","baby stroller","suitcase","office chair","wheelbarrow","skateboard","rollerblades","motor scooter"], decent: ["forklift","rickshaw","golf buggy","hand truck","snowmobile","food cart"], rare: ["velomobile","monowheel","penny farthing","pedicab"] },
+        "Weather phenomena": { superCommon: ["thunderstorm","drizzle","windstorm","ice storm","heat wave","fog","downpour","wind chill"], decent: ["sleet","waterspout","dust devil","freezing fog","sunshower","lake-effect snow"], rare: ["graupel","virga","mammatus cloud","catatumbo lightning"] }
+      };
+
       const $ = (id) => document.getElementById(id);
       const dailyTab = $("daily-tab");
       const freeTab = $("free-tab");
@@ -414,6 +441,7 @@
       let secondsLeft = ROUND_SECONDS;
       let timerId = null;
       let locked = false;
+      let crowdTrapUsed = false;
       let toastId = null;
 
       function todayKey() {
@@ -519,6 +547,7 @@
         roundIndex = 0;
         score = 0;
         answers = [];
+        crowdTrapUsed = false;
         homeView.style.display = "none";
         resultView.classList.remove("visible");
         roundView.classList.add("visible");
@@ -574,8 +603,9 @@
         element.classList.add(className);
       }
 
-      function scoreAnswer(raw, category) {
+      function scoreAnswer(raw, category, trapAlreadyScored) {
         const answer = normalize(raw);
+        const extra = additionalAnswers[category.name] || {};
         const tiers = [
           { key: "oneInMillion", points: 100, label: "One in a billion." },
           { key: "deepCut", points: 85, label: "Deep cut." },
@@ -584,10 +614,20 @@
           { key: "trap", points: 15, label: "Crowd trap." },
           { key: "superCommon", points: 10, label: "Super common." }
         ];
+        const tierFor = (candidate, answersByTier) => tiers.find(({ key }) =>
+          (answersByTier[key] || []).some(item => normalize(item) === normalize(candidate))
+        )?.key;
         for (const tier of tiers) {
-          const matches = (category[tier.key] || []).map(normalize);
+          const extraMatches = (extra[tier.key] || []).filter(candidate => {
+            const existingTier = tierFor(candidate, category);
+            return existingTier ? existingTier === tier.key : tierFor(candidate, extra) === tier.key;
+          });
+          const matches = [...(category[tier.key] || []), ...extraMatches].map(normalize);
           if (matches.includes(answer)) {
-            return { points: tier.points, valid: true, label: tier.label };
+            if (tier.key === "trap" && trapAlreadyScored) {
+              return { points: 0, valid: true, trapLimitReached: true };
+            }
+            return { points: tier.points, valid: true, label: tier.label, crowdTrap: tier.key === "trap" };
           }
         }
         return { points: 0, valid: false, deepCut: false };
@@ -601,7 +641,8 @@
         const category = rounds[roundIndex];
         const result = timedOut
           ? { points: 0, valid: false, label: "" }
-          : scoreAnswer(raw, category);
+          : scoreAnswer(raw, category, crowdTrapUsed);
+        if (result.crowdTrap) crowdTrapUsed = true;
         const earned = result.points;
         score += earned;
         answers.push({ category: category.name, answer: raw, points: earned, valid: result.valid });
@@ -611,6 +652,8 @@
         feedback.className = "feedback visible" + (earned === 0 ? " zero" : "");
         if (timedOut) {
           $("feedback-copy").innerHTML = "<strong>Time's up!</strong> That round's in the books.";
+        } else if (result.trapLimitReached) {
+          $("feedback-copy").innerHTML = "<strong>Crowd trap limit reached. Zero points.</strong> Only one crowd trap can score per game.";
         } else if (result.valid) {
           $("feedback-copy").innerHTML = "<strong>" + result.label + " " + earned + " points.</strong>";
         } else {
